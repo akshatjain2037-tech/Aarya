@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aarya turns ONE! 🐞</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --coco-green-dark: #3a9c40;
+            --coco-green-light: #9ad673;
+            --coco-pink: #ff5e98;
+            --coco-blue: #5ce1e6;
+            --bg: #e0f7fa;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0; padding: 0; padding-bottom: 90px;
+            background-color: var(--bg); text-align: center; color: #333;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3 { font-family: 'Fredoka One', cursive; margin: 0; }
+
+        /* HEADER */
+        .app-header {
+            background: repeating-linear-gradient(45deg, var(--coco-green-dark), var(--coco-green-dark) 40px, var(--coco-green-light) 40px, var(--coco-green-light) 80px);
+            color: white; padding: 20px;
+            border-bottom: 5px solid var(--coco-pink);
+            border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .header-title {
+            background: white; color: var(--coco-pink); display: inline-block;
+            padding: 10px 20px; border-radius: 30px; border: 3px solid var(--coco-blue);
+        }
+
+        /* SECTIONS */
+        .app-section { display: none; padding: 15px; animation: fadeIn 0.4s ease-in; }
+        .app-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TIMELINE CARDS */
+        .milestone-card {
+            background: white; border-radius: 20px; margin-bottom: 20px; padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 3px solid var(--coco-blue);
+            text-align: left; display: flex; align-items: center;
+        }
+        .milestone-card img {
+            width: 80px; height: 80px; border-radius: 15px; object-fit: cover;
+            border: 2px solid #eee; margin-right: 15px;
+        }
+        .m-date {
+            background: var(--coco-green-dark); color: white; padding: 3px 8px;
+            border-radius: 8px; font-size: 0.75rem; font-weight: bold;
+        }
+        
+        .hero-img {
+            width: 180px; height: 180px; border-radius: 50%; border: 6px solid var(--coco-pink);
+            object-fit: cover; margin-top: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* VIDEO */
+        .video-card { background: #fff9db; border-color: #ffb703; display: block; text-align: center; }
+        .video-card video { width: 100%; border-radius: 10px; margin-top: 10px; border: 3px solid white; }
+
+        /* UPLOAD */
+        .upload-box { background: white; padding: 20px; border-radius: 20px; border: 3px dashed var(--coco-green-dark); }
+        input[type="text"], input[type="file"] {
+            width: 100%; box-sizing: border-box; padding: 12px; margin: 10px 0;
+            border-radius: 10px; border: 1px solid #ccc;
+        }
+        .btn-upload {
+            background: var(--coco-pink); color: white; border: none; padding: 15px;
+            width: 100%; border-radius: 30px; font-weight: bold; cursor: pointer;
+        }
+
+        /* GAME */
+        #gameCanvas { background: white; border-radius: 15px; border: 4px solid var(--coco-blue); max-width: 100%; }
+
+        /* NAV */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 75px;
+            background: white; display: flex; justify-content: space-around; align-items: center;
+            border-top: 5px solid var(--coco-pink); z-index: 500;
+        }
+        .nav-item { text-align: center; color: #999; font-size: 0.75rem; }
+        .nav-item span { display: block; font-size: 1.8rem; margin-bottom: 2px; }
+        .nav-item.active { color: var(--coco-green-dark); transform: scale(1.15); }
+    </style>
+</head>
+<body>
+
+    <div class="app-header">
+        <div class="header-title"><h2>Aarya's World 🐞</h2></div>
+    </div>
+
+    <div id="home" class="app-section active">
+        <img src="/photos/1000066024.jpg" class="hero-img">
+        <h1 style="color: var(--coco-pink); margin-top: 10px;">Happy 1st Birthday!</h1>
+        <p>14 Years Gap, Infinite Love ❤️</p>
+        
+        <h3 style="text-align: left; margin: 20px 0 10px 0; color: var(--coco-green-dark);">Her Journey 🌈</h3>
+
+        <div class="milestone-card">
+            <img src="/photos/1000065835.jpg">
+            <div><span class="m-date">30 Dec 2024</span><h3>Born Awesome</h3><small>Welcome to the world!</small></div>
+        </div>
+
+        <div class="milestone-card">
+            <img src="/photos/1000065914.jpg">
+            <div><span class="m-date">June 2025</span><h3>Splish Splash 💧</h3><small>First time in water!</small></div>
+        </div>
+
+        <div class="milestone-card">
+            <img src="/photos/1000066018.jpg">
+            <div><span class="m-date">July 2025</span><h3>Yummy Food 🥣</h3><small>First solid meal.</small></div>
+        </div>
+
+        <div class="milestone-card video-card">
+            <span class="m-date" style="background: #ffb703; color: black;">Nov 2025</span>
+            <h3>✈️ Andaman Trip! 🏖️</h3>
+            <video controls><source src="/photos/1000065888.mp4" type="video/mp4"></video>
+        </div>
+
+        <div class="milestone-card" style="border-color: var(--coco-pink);">
+            <img src="/photos/1000066026.jpg">
+            <div><span class="m-date">Today (1 Year)</span><h3>Standing Tall 👣</h3><small>With Great Grand Nani!</small></div>
+        </div>
+    </div>
+
+    <div id="gallery" class="app-section">
+        <h3 style="color: var(--coco-blue); margin-bottom: 15px;">Cute Moments 📸</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <img src="/photos/1000065922.jpg" style="width:100%; border-radius:10px;">
+            <img src="/photos/1000066006.jpg" style="width:100%; border-radius:10px;">
+            <img src="/photos/1000065929.jpg" style="width:100%; border-radius:10px;">
+            <img src="/photos/1000065811.jpg" style="width:100%; border-radius:10px;">
+            <img src="/photos/1000066022.jpg" style="width:100%; border-radius:10px;">
+            <img src="/photos/1000065799.jpg" style="width:100%; border-radius:10px;">
+            <img src="/photos/1000065903.jpg" style="width:100%; border-radius:10px;">
+            <img src="/photos/1000065820.jpg" style="width:100%; border-radius:10px;">
+        </div>
+    </div>
+
+    <div id="upload" class="app-section">
+        <h3 style="color: var(--coco-green-dark);">📸 Family Guestbook</h3>
+        <p>Take a photo of Aarya and upload it here!</p>
+        <div class="upload-box">
+            <form id="uploadForm">
+                <label><strong>Your Name:</strong></label>
+                <input type="text" name="guest_name" placeholder="e.g., Uncle Raj" required>
+                <label><strong>Select Photos:</strong></label>
+                <input type="file" name="files[]" multiple accept="image/*" required>
+                <br><br>
+                <button type="submit" class="btn-upload">Upload Memories 🚀</button>
+            </form>
+            <p id="status" style="margin-top:10px; font-weight:bold; color:var(--coco-pink)"></p>
+        </div>
+    </div>
+
+    <div id="game" class="app-section">
+        <h3 style="color: var(--coco-pink);">Pop the Balloons! 🎈</h3>
+        <p>Score: <span id="score">0</span></p>
+        <canvas id="gameCanvas" width="300" height="400"></canvas>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home', this)"><span style="font-size:1.5rem">🏠</span>Home</div>
+        <div class="nav-item" onclick="switchTab('gallery', this)"><span style="font-size:1.5rem">📸</span>Photos</div>
+        <div class="nav-item" onclick="switchTab('upload', this)"><span style="font-size:1.5rem">📤</span>Add</div>
+        <div class="nav-item" onclick="switchTab('game', this)"><span style="font-size:1.5rem">🎮</span>Game</div>
+    </div>
+
+    <script>
+        // NAVIGATION
+        function switchTab(id, el) {
+            document.querySelectorAll('.app-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+            if(id === 'game') startGame();
+        }
+
+        // UPLOAD LOGIC
+        document.getElementById('uploadForm').onsubmit = async function(e) {
+            e.preventDefault();
+            let status = document.getElementById('status');
+            status.innerText = "Uploading... please wait...";
+            let formData = new FormData(this);
+            
+            try {
+                let res = await fetch('/upload', { method: 'POST', body: formData });
+                let data = await res.json();
+                status.innerText = data.message;
+                fireConfetti();
+                this.reset();
+            } catch (err) { status.innerText = "Error uploading. Try again."; }
+        };
+
+        function fireConfetti() { confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } }); }
+
+        // BALLOON GAME
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let balloons = [], score = 0, running = false;
+
+        function startGame() {
+            if(running) return;
+            running = true;
+            animate();
+            setInterval(() => {
+                balloons.push({ x: Math.random() * 260, y: 400, speed: Math.random() * 2 + 1, color: `hsl(${Math.random()*360}, 70%, 50%)` });
+            }, 800);
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, 300, 400);
+            balloons.forEach((b, i) => {
+                b.y -= b.speed;
+                ctx.beginPath(); ctx.arc(b.x, b.y, 20, 0, Math.PI * 2); ctx.fillStyle = b.color; ctx.fill();
+                // String
+                ctx.beginPath(); ctx.moveTo(b.x, b.y+20); ctx.lineTo(b.x, b.y+40); ctx.strokeStyle="#999"; ctx.stroke();
+                if (b.y < -30) balloons.splice(i, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            let rect = canvas.getBoundingClientRect();
+            let tx = e.touches[0].clientX - rect.left;
+            let ty = e.touches[0].clientY - rect.top;
+            checkPop(tx, ty);
+        });
+
+        canvas.addEventListener('mousedown', (e) => {
+            let rect = canvas.getBoundingClientRect();
+            checkPop(e.clientX - rect.left, e.clientY - rect.top);
+        });
+
+        function checkPop(x, y) {
+            balloons.forEach((b, i) => {
+                if (Math.hypot(x - b.x, y - b.y) < 25) {
+                    balloons.splice(i, 1);
+                    score++;
+                    document.getElementById('score').innerText = score;
+                    confetti({ particleCount: 20, spread: 30, origin: { x: x/window.innerWidth, y: y/window.innerHeight } });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
